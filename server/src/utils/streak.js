@@ -53,12 +53,13 @@ function calculateStreaks(solvedDates) {
   else return { current: 0, longest };
 
   let current = 1;
-  while (true) {
-    const prev = prevDayKey(cursor);
-    if (!days.has(prev)) break;
-    current += 1;
-    cursor = prev;
-  }
+
+for (;;) {
+  const prev = prevDayKey(cursor);
+  if (!days.has(prev)) break;
+  current += 1;
+  cursor = prev;
+}
 
   return { current, longest };
 }
