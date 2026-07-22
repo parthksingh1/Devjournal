@@ -9,7 +9,19 @@
 
 const Problem = require('../models/Problem');
 const { NotFoundError } = require('../utils/errors');
-
+/**
+ * Retrieves a paginated list of problems for a specific user, with optional filtering and sorting. *
+ * @param {string} userId - ID of the authenticated user.
+ * @param {Object} param1 - Filtering and sorting options.
+ * @param {string} param1.q - Search query.
+ * @param {string} param1.tag - Tag to filter by.
+ * @param {string} param1.difficulty - Difficulty level to filter by.
+ * @param {number} param1.page - Page number for pagination.
+ * @param {number} param1.limit - Number of items per page.
+ * @param {Object} param1.sort - Sorting options.
+ * @returns {Promise<Object>} - Paginated list of problems.
+ * @throws {Error} - If database operation fails.
+ */
 async function listForUser(userId, { q, tag, difficulty, page, limit, sort }) {
   const filter = { user: userId };
   if (tag) filter.tags = tag;
@@ -38,17 +50,37 @@ async function listForUser(userId, { q, tag, difficulty, page, limit, sort }) {
     },
   };
 }
-
+/**
+ * Retrieves a single problem belonging to a specific user. *
+ * @param {string} userId -  ID of the authenticated user.
+ * @param {string} id - Problem ID.
+ * @returns {Promise<Object>} - The requested problem.
+ * @throws {NotFoundError} - If the problem does not exist.
+ */
 async function getOne(userId, id) {
   const problem = await Problem.findOne({ _id: id, user: userId });
   if (!problem) throw new NotFoundError('Problem not found');
   return problem;
 }
 
+/**
+ * Creates a new problem for the authenticated user. *
+ * @param {string} userId - ID of the authenticated user.
+ * @param {Object} data - Problem details.
+ * @returns {Promise<Object>} - Newly created problem.
+ * @throws {Error} - If validation or database operation fails.
+ */
 async function create(userId, data) {
   return Problem.create({ ...data, user: userId });
 }
-
+/**
+  * Updates an existing problem owned by the authenticated user. *
+ * @param {string} userId - ID of the authenticated user.
+ * @param {string} id - Problem ID.
+ * @param {Object} data - Updated problem details.
+ * @returns {Promise<Object>} - The updated problem.
+ * @throws {NotFoundError} - If the problem does not exist.
+ */
 async function update(userId, id, data) {
   const problem = await Problem.findOneAndUpdate({ _id: id, user: userId }, data, {
     new: true, // return the updated document, not the old one
@@ -57,6 +89,13 @@ async function update(userId, id, data) {
   if (!problem) throw new NotFoundError('Problem not found');
   return problem;
 }
+/**
+ * Deletes a problem owned by the authenticated user. *
+ * @param {string} userId - ID of the authenticated user.
+ * @param {string} id - Problem ID.
+ * @returns {Promise<void>} - Resolves if deletion is successful.
+ * @throws {NotFoundError} - If the problem does not exist.
+ */
 
 async function remove(userId, id) {
   const result = await Problem.deleteOne({ _id: id, user: userId });
