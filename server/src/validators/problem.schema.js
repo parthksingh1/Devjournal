@@ -12,6 +12,7 @@ const problemBody = z.object({
   difficulty: z.enum(['easy', 'medium', 'hard']),
   tags: z.array(z.string().min(1).max(30)).max(10).optional().default([]),
   notes: z.string().max(5000).optional().default(''),
+  language: z.string().max(30).optional(),
   solvedAt: z.coerce.date().optional(),
 });
 

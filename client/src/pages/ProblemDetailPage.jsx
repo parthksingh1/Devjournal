@@ -51,6 +51,7 @@ export default function ProblemDetailPage() {
         >
           {p.difficulty}
         </span>
+        {p.language && (<Badge variant="outline">{p.language}</Badge>)}
         {p.tags?.map((t) => (
           <Badge key={t} variant="outline" className="font-mono">
             {t}
