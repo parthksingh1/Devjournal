@@ -24,6 +24,7 @@ const schema = z.object({
   difficulty: z.enum(['easy', 'medium', 'hard']),
   tagsInput: z.string().optional(),
   notes: z.string().max(5000).optional(),
+  language: z.string().max(30).optional(),
   solvedAt: z.string().min(1),
 });
 
@@ -40,6 +41,7 @@ export default function ProblemForm({ initial, onSubmit, submitLabel = 'Save', s
       difficulty: initial?.difficulty || 'easy',
       tagsInput: (initial?.tags || []).join(', '),
       notes: initial?.notes || '',
+      language: initial?.language || '',
       solvedAt: (initial?.solvedAt || new Date().toISOString()).slice(0, 10),
     },
   });
@@ -81,6 +83,9 @@ export default function ProblemForm({ initial, onSubmit, submitLabel = 'Save', s
         <Input {...register('url')} placeholder="https://leetcode.com/problems/..." />
       </Field>
 
+      <Field label="Language" error={errors.language?.message}>
+        <Input {...register('language')} placeholder="e.g. JavaScript, Python, C++" />
+      </Field>
       <Field
         label="Tags"
         hint="Comma-separated, up to 10. e.g. array, dp, two-pointers"

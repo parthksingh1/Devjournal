@@ -55,6 +55,12 @@ const problemSchema = new mongoose.Schema(
       maxlength: 5000,
       default: '',
     },
+
+    language: {
+      type: String,
+      maxlength: 30,
+    },
+    
     solvedAt: {
       type: Date,
       required: true,
